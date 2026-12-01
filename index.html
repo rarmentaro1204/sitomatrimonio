@@ -191,10 +191,10 @@ address.addr { font: 500 clamp(22px, .5vw + 20px, 26px)/1.35 var(--font-display)
 .footer__lede { font-size: 16px; }
 
 /* ---------- busta (solo alla prima visita, si apre da sola) ---------- */
-.envelope { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: linear-gradient(165deg, #D8C7EC, #B39FD0); transition: opacity .7s ease, visibility .7s; cursor: pointer; }
+.envelope { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: linear-gradient(165deg, #D8C7EC, #B39FD0); transition: opacity .5s ease, visibility .5s; cursor: pointer; }
 .envelope::before { content: ""; position: absolute; inset: 14px; border: 1px solid rgba(255, 255, 255, .55); border-radius: 2px; }
-.envelope__flap { position: absolute; inset: 0 0 48% 0; background: linear-gradient(200deg, #CBB8E2, #B7A2D6); clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top; transition: transform .8s cubic-bezier(.22, 1, .36, 1); }
-.envelope img { position: relative; width: 120px; height: 120px; border-radius: 50%; box-shadow: 0 12px 26px -8px rgba(58, 46, 79, .55); transition: transform .6s ease, opacity .5s ease; }
+.envelope__flap { position: absolute; inset: 0 0 48% 0; background: linear-gradient(200deg, #CBB8E2, #B7A2D6); clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top; transition: transform 1s cubic-bezier(.22, 1, .36, 1); }
+.envelope img { position: relative; width: 120px; height: 120px; border-radius: 50%; box-shadow: 0 12px 26px -8px rgba(58, 46, 79, .55); transition: transform 1s ease, opacity 1s ease; }
 .envelope.is-open { pointer-events: none; }
 .envelope.is-open .envelope__flap { transform: rotateX(160deg); }
 .envelope.is-open img { transform: scale(1.25); opacity: 0; }
@@ -464,7 +464,7 @@ address.addr { font: 500 clamp(22px, .5vw + 20px, 26px)/1.35 var(--font-display)
 
 
 <script>
-/* Busta: a ogni visita, si apre da sola dopo un attimo (o al tocco). */
+/* Busta: a ogni visita, resta chiusa 2 secondi, poi si apre in 1 secondo (o al tocco). */
 (function () {
   var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (still) return;
@@ -476,11 +476,11 @@ address.addr { font: 500 clamp(22px, .5vw + 20px, 26px)/1.35 var(--font-display)
   function open() {
     if (env.classList.contains('is-open')) return;
     env.classList.add('is-open');
-    setTimeout(function () { env.classList.add('is-gone'); }, 450);
-    setTimeout(function () { env.remove(); }, 1200);
+    setTimeout(function () { env.classList.add('is-gone'); }, 500);
+    setTimeout(function () { env.remove(); }, 1100);
   }
   env.addEventListener('click', open);
-  setTimeout(open, 900);
+  setTimeout(open, 2000);
 })();
 
 /* Conto alla rovescia: 19 giugno 2027 alle 16:00 ora italiana */

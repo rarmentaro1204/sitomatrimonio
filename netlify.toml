@@ -1,0 +1,12 @@
+# L'indirizzo netlify.app rimanda al dominio principale (un solo dominio = un solo localStorage)
+[[redirects]]
+  from = "https://matrimoniofr.netlify.app/*"
+  to = "https://www.pescaberto.it/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://matrimoniofr.netlify.app/*"
+  to = "https://www.pescaberto.it/:splat"
+  status = 301
+  force = true
