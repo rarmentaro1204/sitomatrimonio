@@ -464,13 +464,10 @@ address.addr { font: 500 clamp(22px, .5vw + 20px, 26px)/1.35 var(--font-display)
 
 
 <script>
-/* Busta: solo alla prima visita, si apre da sola dopo un attimo (o al tocco). */
+/* Busta: a ogni visita, si apre da sola dopo un attimo (o al tocco). */
 (function () {
-  var seen = false;
-  try { seen = localStorage.getItem('fr-busta') === '1'; } catch (e) {}
   var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (seen || still) return;
-  try { localStorage.setItem('fr-busta', '1'); } catch (e) {}
+  if (still) return;
   var env = document.createElement('div');
   env.className = 'envelope';
   env.setAttribute('aria-hidden', 'true');
